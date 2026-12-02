@@ -34,6 +34,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const GOOGLE_ANALYTICS_ID = "G-E8RRBRE3X8";
+const META_PIXEL_ID = "2236728963574871";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -115,6 +116,9 @@ export const metadata: Metadata = {
   verification: {
     google: "AktPOBCodwH8KtQR3UhXGbcoBNGcRc3J5PIxRizKMT0",
   },
+  other: {
+    "facebook-domain-verification": "3yn2xa3vv2sgmoko48m8v1h921bmbz",
+  },
   category: "technology",
 };
 
@@ -139,6 +143,19 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', '${GOOGLE_ANALYTICS_ID}');
+          `}
+        </Script>
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '${META_PIXEL_ID}');
+            fbq('track', 'PageView');
           `}
         </Script>
       </head>
@@ -171,7 +188,7 @@ export default function RootLayout({
             "sameAs": [
               "https://www.linkedin.com/company/thedevzoo",
               "https://www.instagram.com/thedevzoo",
-              "https://www.facebook.com/profile.php?id=61567527057865",
+              "https://www.facebook.com/profile.php?id=61586434915779",
             ],
           },
           {
